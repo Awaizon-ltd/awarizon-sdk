@@ -80,14 +80,21 @@ staking.on("Staked", (log) => console.log("New stake:", log))
 
 ## Packages
 
-| Package | Version | Description |
-|---|---|---|
-| [`@awarizon/web3`](https://www.npmjs.com/package/@awarizon/web3) | 1.3.0 | Core SDK — contracts, wallets, chains |
-| [`@awarizon/react`](https://www.npmjs.com/package/@awarizon/react) | 1.4.0 | React hooks, provider, and UI components |
-| [`@awarizon/auth`](https://www.npmjs.com/package/@awarizon/auth) | 1.0.1 | Sign-In with Ethereum (EIP-4361) |
-| [`@awarizon/react-native`](https://www.npmjs.com/package/@awarizon/react-native) | 1.0.2 | React Native / Expo hooks + secure key storage |
-| [`@awarizon/cli`](https://www.npmjs.com/package/@awarizon/cli) | 1.0.3 | CLI — generate typed contract clients and hooks |
-| [`create-awarizon-app`](https://www.npmjs.com/package/create-awarizon-app) | 1.0.0 | Project scaffolding CLI |
+Every package lives in its own folder under [`packages/`](packages), with its own README covering install, usage, API and errors.
+
+| Package | Version | Description | Docs |
+|---|---|---|---|
+| [`@awarizon/web3`](packages/core) | 1.5.1 | Main SDK: contracts, wallets, tokens, prices, chains | [README](packages/core/README.md) |
+| [`@awarizon/react`](packages/react) | 2.1.1 | Hooks, provider, ConnectButton, modals | [README](packages/react/README.md) |
+| [`@awarizon/react-native`](packages/react-native) | 1.3.1 | Expo / React Native hooks + secure key storage | [README](packages/react-native/README.md) |
+| [`@awarizon/auth`](packages/auth) | 1.0.2 | Sign-In with Ethereum (EIP-4361) | [README](packages/auth/README.md) |
+| [`@awarizon/swap`](packages/swap) | 0.1.0 | Multichain + cross-chain swaps (0x, Jupiter, LI.FI) | [README](packages/swap/README.md) |
+| [`@awarizon/swap-widget`](packages/swap-widget) | 0.1.1 | Drop-in React swap widget | [README](packages/swap-widget/README.md) |
+| [`@awarizon/cli`](packages/cli) | 1.1.3 | Typed client + hook generator, offline wallet tools | [README](packages/cli/README.md) |
+| [`create-awarizon-app`](packages/create-app) | 1.0.14 | Project scaffolder (Next.js, Vite, Expo) | [README](packages/create-app/README.md) |
+| [`@awarizon/abi-engine`](packages/abi-engine) | 1.0.3 | ABI parser + method generator | [README](packages/abi-engine/README.md) |
+| [`@awarizon/wallet-engine`](packages/wallet-engine) | 1.2.1 | Internal + external wallet management | [README](packages/wallet-engine/README.md) |
+| [`@awarizon/tx-engine`](packages/tx-engine) | 1.1.3 | Simulate → send → receipt lifecycle | [README](packages/tx-engine/README.md) |
 
 ---
 
@@ -894,18 +901,26 @@ const awarizon = new AwarizonWeb3({ chain: fantom })
 ```
 awarizon-sdk/
 ├── packages/
-│   ├── core/              @awarizon/web3          — main SDK entry point
-│   ├── abi-engine/        @awarizon/abi-engine    — ABI parser + method generator
-│   ├── tx-engine/         @awarizon/tx-engine     — transaction lifecycle
-│   ├── wallet-engine/     @awarizon/wallet-engine — wallet management + live event tracking
-│   ├── auth/              @awarizon/auth          — SIWE (EIP-4361) auth
-│   ├── react/             @awarizon/react         — hooks, provider, ConnectButton, modals
-│   ├── react-native/      @awarizon/react-native  — RN/Expo hooks + secure storage
-│   ├── cli/               @awarizon/cli           — code generator CLI
-│   └── create-app/        create-awarizon-app     — project scaffolder
-├── awarizon/              documentation + marketing site
-├── tsconfig.base.json
-└── pnpm-workspace.yaml
+│   ├── core/           @awarizon/web3          — main SDK: contracts, wallets, tokens, prices, chains
+│   ├── react/          @awarizon/react         — hooks, provider, ConnectButton, modals
+│   ├── react-native/   @awarizon/react-native  — Expo / React Native hooks + secure key storage
+│   ├── auth/           @awarizon/auth          — Sign-In with Ethereum (EIP-4361)
+│   ├── swap/           @awarizon/swap          — multichain + cross-chain swaps (0x, Jupiter, LI.FI)
+│   ├── swap-widget/    @awarizon/swap-widget   — drop-in React swap widget
+│   ├── cli/            @awarizon/cli           — typed client + hook generator, offline wallet tools
+│   ├── create-app/     create-awarizon-app     — project scaffolder (Next.js, Vite, Expo)
+│   ├── abi-engine/     @awarizon/abi-engine    — ABI parser + method generator
+│   ├── wallet-engine/  @awarizon/wallet-engine — internal + external wallet management
+│   └── tx-engine/      @awarizon/tx-engine     — simulate → send → receipt lifecycle
+├── package.json
+├── pnpm-workspace.yaml
+└── tsconfig.base.json
+```
+
+```bash
+pnpm install
+pnpm build       # build every package
+pnpm test        # run every package's tests
 ```
 
 ---
@@ -939,6 +954,10 @@ cd packages/cli           && npm publish --access public
 
 # 7. Scaffolder
 cd packages/create-app    && npm publish --access public
+
+# 8. Swap SDK, then its widget (depends on @awarizon/swap)
+cd packages/swap          && npm publish --access public
+cd packages/swap-widget   && npm publish --access public
 ```
 
 ### Build all
