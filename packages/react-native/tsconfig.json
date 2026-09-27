@@ -1,0 +1,33 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "jsx": "react-native",
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    "paths": {
+      "@awarizon/web3": [
+        "../core/src"
+      ],
+      "@awarizon/abi-engine": [
+        "../abi-engine/src"
+      ],
+      "@awarizon/wallet-engine": [
+        "../wallet-engine/src"
+      ],
+      "@awarizon/tx-engine": [
+        "../tx-engine/src"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
