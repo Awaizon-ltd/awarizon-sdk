@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist", "rootDir": "./src", "baseUrl": ".",
+    "paths": {
+      "@awarizon/abi-engine": ["../abi-engine/src"],
+      "@awarizon/wallet-engine": ["../wallet-engine/src"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
