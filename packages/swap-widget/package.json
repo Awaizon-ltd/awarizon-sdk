@@ -1,0 +1,65 @@
+{
+  "name": "@awarizon/swap-widget",
+  "version": "0.1.1",
+  "description": "Drop-in React swap widget — multichain + cross-chain via 0x, Jupiter and LI.FI",
+  "keywords": [
+    "swap",
+    "widget",
+    "react",
+    "bridge",
+    "cross-chain",
+    "solana",
+    "evm"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@awarizon/swap": "workspace:^",
+    "viem": "^2.21.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "jsdom": "^29.1.1",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "rimraf": "^5.0.0",
+    "tsup": "^8.2.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Awaizon-ltd/awarizon-sdk-core.git",
+    "directory": "packages/swap-widget"
+  },
+  "homepage": "https://awarizon.com/docs/swap-sdk",
+  "publishConfig": {
+    "access": "public"
+  }
+}
