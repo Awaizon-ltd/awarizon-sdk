@@ -1,0 +1,71 @@
+{
+  "name": "@awarizon/swap",
+  "version": "0.1.0",
+  "description": "Multichain + cross-chain swap SDK for Awarizon — 0x, Jupiter and LI.FI behind one API, with a remotely hosted asset list",
+  "keywords": [
+    "swap",
+    "dex",
+    "aggregator",
+    "bridge",
+    "cross-chain",
+    "0x",
+    "jupiter",
+    "lifi",
+    "solana",
+    "evm"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./server": {
+      "import": "./dist/server.mjs",
+      "require": "./dist/server.js",
+      "types": "./dist/server.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "peerDependencies": {
+    "@solana/web3.js": "^1.95.0"
+  },
+  "peerDependenciesMeta": {
+    "@solana/web3.js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "rimraf": "^5.0.0",
+    "tsup": "^8.2.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Awaizon-ltd/awarizon-sdk-core.git",
+    "directory": "packages/swap"
+  },
+  "homepage": "https://awarizon.com/docs/swap-sdk",
+  "publishConfig": {
+    "access": "public"
+  }
+}
