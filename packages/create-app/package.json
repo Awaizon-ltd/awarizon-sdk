@@ -1,0 +1,47 @@
+{
+  "name": "create-awarizon-app",
+  "version": "1.0.14",
+  "description": "Scaffold a new project with the Awarizon Web3 SDK",
+  "keywords": [
+    "awarizon",
+    "web3",
+    "evm",
+    "create-app",
+    "scaffold"
+  ],
+  "homepage": "https://awarizon.com/sdk",
+  "repository": "https://github.com/Awaizon-ltd/awarizon-sdk-core",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-awarizon-app": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.9.1",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "fs-extra": "^11.2.0",
+    "ora": "^8.0.1"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^20.0.0",
+    "rimraf": "^5.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
